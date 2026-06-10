@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ধাঁধার দুনিয়া</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap');
+        
+        :root {
+            --primary: #10b981;
+        }
+        
+        body {
+            font-family: 'Hind Siliguri', system-ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .riddle-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .riddle-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .nav-active {
+            border-bottom: 3px solid #10b981;
+            color: #10b981;
+        }
+        
+        .answer-input {
+            font-size: 1.1rem;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: fall 3s linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(800px);
+            }
+        }
+        
+        .flame {
+            animation: flame-flicker 0.8s infinite alternate;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold">ধ</div>
+                    <div>
+                        <span class="text-2xl font-bold text-emerald-700">ধাঁধার</span>
+                        <span class="text-2xl font-bold text-emerald-500">দুনিয়া</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a onclick="navigateTo('home')" class="cursor-pointer hover:text-emerald-600 transition-colors nav-active" id="nav-home">হোম</a>
+                    <a onclick="navigateTo('play')" class="cursor-pointer hover:text-emerald-600 transition-colors" id="nav-play">খেলুন</a>
+                    <a onclick="navigateTo('seasons')" class="cursor-pointer hover:text-emerald-600 transition-colors" id="nav-seasons">সিজন</a>
+                    <a onclick="navigateTo('leaderboard')" class="cursor-pointer hover:text-emerald-600 transition-colors" id="nav-leaderboard">লিডারবোর্ড</a>
+                    <a onclick="navigateTo('profile')" class="cursor-pointer hover:text-emerald-600 transition-colors" id="nav-profile">প্রোফাইল</a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div onclick="toggleProfileMenu()" class="flex items-center gap-2 cursor-pointer">
+                        <div id="nav-avatar" class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center text-xl">👦</div>
+                        <div>
+                            <div id="nav-username" class="text-sm font-medium">অতিথি</div>
+                            <div class="flex items-center gap-1 text-xs text-emerald-600">
+                                <span id="nav-coins">০</span>
+                                <i class="fas fa-coins"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="showDailyModal()" 
+                            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-2xl flex items-center gap-2 transition-all">
+                        <i class="fas fa-fire flame"></i>
+                        <span id="streak-count">১</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page">
+            <!-- HERO -->
+            <div class="hero-bg text-white py-20 md:py-28 relative overflow-hidden">
+                <div class="max-w-4xl mx-auto px-6 text-center">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-3xl mb-6">
+                        <span class="text-3xl">🧠</span>
+                        <span class="font-medium tracking-wider">বাংলার সেরা ধাঁধা প্ল্যাটফর্ম</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                        ধাঁধা সমাধান করে<br>নিজেকে চিনুন
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-10 text-emerald-100 max-w-lg mx-auto">
+                        শিখুন, খেলুন, জিতুন। বাংলা ভাষায় হাজারো ধাঁধা, লজিক পাজল ও ব্রেইন টিজার।
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="navigateTo('play')" 
+                                class="px-10 py-5 bg-white text-emerald-700 font-bold text-2xl rounded-3xl hover:scale-105 transition-all shadow-xl flex items-center justify-center gap-3">
+                            <i class="fas fa-play"></i>
+                            এখনই খেলুন
+                        </button>
+                        
+                        <button onclick="continueJourney()" 
+                                class="px-10 py-5 bg-transparent border-2 border-white font-bold text-2xl rounded-3xl hover:bg-white/10 transition-all">
+                            যাত্রা চালিয়ে যান
+                        </button>
+                    </div>
+                    
+                    <div class="mt-12 flex justify-center gap-8 text-sm">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold">৫০০+</div>
+                            <div class="text-emerald-100">ধাঁধা</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold">২০</div>
+                            <div class="text-emerald-100">সিজন</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold">১২ক+</div>
+                            <div class="text-emerald-100">খেলোয়াড়</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAILY CHALLENGE -->
+            <div class="px-6 py-8 bg-white border-b">
+                <div class="max-w-5xl mx-auto">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <span class="px-4 py-1 bg-orange-100 text-orange-700 text-sm font-medium rounded-3xl">আজকের চ্যালেঞ্জ</span>
+                            <h2 class="text-3xl font-bold mt-3">দৈনিক ধাঁধা</h2>
+                        </div>
+                        <button onclick="startDailyChallenge()" 
+                                class="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-2xl font-medium flex items-center gap-2">
+                            <i class="fas fa-trophy"></i>
+                            চ্যালেঞ্জ শুরু করুন
+                        </button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Sample daily -->
+                        <div onclick="startDailyChallenge()" class="bg-gradient-to-br from-orange-50 to-amber-50 p-6 rounded-3xl cursor-pointer riddle-card">
+                            <div class="text-6xl mb-4">🌙</div>
+                            <div class="font-medium text-xl mb-2">রাতের আলো কিন্তু সূর্য নয়</div>
+                            <div class="text-sm text-gray-500">সমাধান করুন • +১৫০ XP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIES -->
+            <div class="px-6 py-12">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-10">বিভাগসমূহ</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="categories-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TESTIMONIALS / STATS -->
+            <div class="bg-emerald-50 py-12">
+                <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow">
+                        <div class="text-5xl mb-4">🏆</div>
+                        <div class="text-4xl font-bold text-emerald-600">১২৩৪</div>
+                        <div class="font-medium">মোট সমাধান</div>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow">
+                        <div class="text-5xl mb-4">🔥</div>
+                        <div class="text-4xl font-bold text-orange-500">২৭ দিন</div>
+                        <div class="font-medium">সর্বোচ্চ স্ট্রিক</div>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow">
+                        <div class="text-5xl mb-4">🌍</div>
+                        <div class="text-4xl font-bold text-purple-600">১৪</div>
+                        <div class="font-medium">সিজন সম্পূর্ণ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLAY PAGE -->
+        <div id="page-play" class="page hidden">
+            <div class="max-w-2xl mx-auto px-4 py-8">
+                <div class="flex justify-between items-center mb-8">
+                    <div onclick="navigateTo('seasons')" class="flex items-center gap-2 text-emerald-600 cursor-pointer">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>সিজন</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-6 text-sm">
+                        <div class="flex items-center gap-1">
+                            <span class="text-emerald-600 font-bold" id="current-xp">০</span>
+                            <span class="text-xs text-gray-400">XP</span>
+                        </div>
+                        <div class="h-6 w-px bg-gray-200"></div>
+                        <div onclick="useHint()" class="flex items-center gap-1 cursor-pointer hover:text-amber-500 transition-colors">
+                            <i class="fas fa-lightbulb text-amber-400"></i>
+                            <span id="hint-count">৩</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Riddle Area -->
+                <div class="bg-white rounded-3xl shadow-xl p-8 mb-8">
+                    <div class="flex justify-between text-xs mb-6">
+                        <div id="riddle-category" class="px-5 py-1 bg-emerald-100 text-emerald-700 rounded-3xl font-medium"></div>
+                        <div id="riddle-difficulty" class="px-5 py-1 bg-purple-100 text-purple-700 rounded-3xl font-medium"></div>
+                    </div>
+                    
+                    <div id="riddle-question" class="text-2xl leading-relaxed font-medium min-h-[180px] flex items-center">
+                    </div>
+                    
+                    <!-- Answer -->
+                    <div class="mt-10">
+                        <input id="answer-input" 
+                               onkeypress="if(event.key === 'Enter') submitAnswer()"
+                               class="answer-input w-full px-6 py-6 border-2 border-gray-200 focus:border-emerald-400 rounded-3xl outline-none text-xl"
+                               placeholder="আপনার উত্তর লিখুন... (বাংলা বা ইংরেজি)">
+                    </div>
+                    
+                    <div class="flex gap-3 mt-8">
+                        <button onclick="submitAnswer()" 
+                                class="flex-1 py-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xl rounded-3xl transition-all">
+                            সমাধান জমা দিন
+                        </button>
+                        <button onclick="skipQuestion()" 
+                                class="px-8 py-6 border-2 border-gray-300 hover:border-gray-400 rounded-3xl transition-all">
+                            <i class="fas fa-forward"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Progress -->
+                <div class="flex justify-center gap-2">
+                    <div id="progress-dots" class="flex gap-2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEASONS PAGE -->
+        <div id="page-seasons" class="page hidden px-6 py-10">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-4xl font-bold text-center mb-4">ধাঁধার সিজনসমূহ</h1>
+                <p class="text-center text-gray-500 mb-10">আপনার পছন্দের থিম বেছে নিন</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="seasons-grid">
+                    <!-- JS populated -->
+                </div>
+            </div>
+        </div>
+
+        <!-- LEADERBOARD -->
+        <div id="page-leaderboard" class="page hidden px-6 py-10">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-4xl font-bold">লিডারবোর্ড</h1>
+                    <div class="flex gap-2 bg-gray-100 p-1 rounded-3xl">
+                        <button onclick="switchLeaderboard(0)" id="lb-tab-0"
+                                class="px-6 py-2 rounded-3xl font-medium">দৈনিক</button>
+                        <button onclick="switchLeaderboard(1)" id="lb-tab-1"
+                                class="px-6 py-2 rounded-3xl font-medium">সাপ্তাহিক</button>
+                        <button onclick="switchLeaderboard(2)" id="lb-tab-2"
+                                class="px-6 py-2 rounded-3xl font-medium">সর্বকালীন</button>
+                    </div>
+                </div>
+                
+                <div id="leaderboard-list" class="space-y-3">
+                    <!-- JS populated -->
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="page-profile" class="page hidden px-6 py-10">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 shadow">
+                    <div class="flex flex-col md:flex-row gap-10">
+                        <!-- Avatar -->
+                        <div class="flex flex-col items-center">
+                            <div id="profile-avatar" class="w-36 h-36 text-8xl bg-gradient-to-br from-emerald-400 to-teal-500 rounded-3xl flex items-center justify-center mb-6 shadow-inner">🧠</div>
+                            <button onclick="changeAvatar()" 
+                                    class="text-emerald-600 text-sm font-medium flex items-center gap-2">
+                                <i class="fas fa-exchange-alt"></i> অবতার পরিবর্তন
+                            </button>
+                        </div>
+                        
+                        <div class="flex-1">
+                            <input id="profile-name" 
+                                   class="block w-full text-4xl font-bold outline-none border-b-2 border-transparent focus:border-emerald-300 py-2"
+                                   value="অতিথি খেলোয়াড়">
+                            
+                            <div class="grid grid-cols-2 gap-8 mt-12">
+                                <div>
+                                    <div class="text-sm text-gray-500">মোট XP</div>
+                                    <div id="profile-xp" class="text-5xl font-bold text-emerald-600">1240</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">কয়েন</div>
+                                    <div id="profile-coins" class="text-5xl font-bold text-amber-500">৪৫০</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-10">
+                                <div class="flex justify-between text-sm mb-3">
+                                    <span>স্ট্রিক</span>
+                                    <span id="profile-streak" class="font-bold">৭ দিন 🔥</span>
+                                </div>
+                                <div class="h-3 bg-gray-100 rounded-full overflow-hidden">
+                                    <div class="h-full w-3/4 bg-gradient-to-r from-orange-400 to-red-500"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Achievements preview -->
+                <div class="mt-12">
+                    <h2 class="font-bold text-2xl mb-6">অর্জনসমূহ</h2>
+                    <div class="grid grid-cols-4 gap-4" id="achievements-preview">
+                        <!-- JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL (simple) -->
+        <div id="page-admin" class="page hidden px-6 py-10">
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl p-8">
+                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <i class="fas fa-crown"></i> অ্যাডমিন প্যানেল
+                </h2>
+                
+                <div class="mb-8">
+                    <label class="block text-sm font-medium mb-2">নতুন ধাঁধা যোগ করুন</label>
+                    <textarea id="admin-question" class="w-full h-24 border rounded-2xl p-4" placeholder="ধাঁধার প্রশ্ন..."></textarea>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">উত্তর (কমা দিয়ে আলাদা করুন)</label>
+                        <input id="admin-answer" class="w-full border rounded-2xl p-4" placeholder="জুতো, জুতা, shoe">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">বিভাগ</label>
+                        <select id="admin-category" class="w-full border rounded-2xl p-4">
+                            <option value="প্রাণী">প্রাণী</option>
+                            <option value="প্রকৃতি">প্রকৃতি</option>
+                            <option value="বাংলা সংস্কৃতি">বাংলা সংস্কৃতি</option>
+                            <option value="লজিক">লজিক</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="addNewRiddle()" 
+                        class="w-full py-6 bg-violet-600 text-white font-bold rounded-3xl text-xl">ধাঁধা সংরক্ষণ করুন</button>
+                
+                <div class="mt-8 text-xs text-gray-400 text-center">
+                    সবকিছু লোকাল স্টোরেজে সংরক্ষিত হয়। গিটহাবে আপলোড করার সময় ডেটা রাখবেন।
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t py-12 mt-20">
+        <div class="max-w-6xl mx-auto px-6 text-center text-gray-500 text-sm">
+            <p>© ২০২৬ ধাঁধার দুনিয়া • বাংলার জন্য তৈরি</p>
+            <div class="flex justify-center gap-6 mt-6">
+                <button onclick="navigateTo('admin')" class="hover:text-gray-700">অ্যাডমিন</button>
+                <a href="#" class="hover:text-gray-700">যোগাযোগ</a>
+                <a href="#" class="hover:text-gray-700">শেয়ার করুন</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div id="success-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div class="bg-white max-w-md w-full mx-4 rounded-3xl p-8 text-center relative">
+            <div id="modal-icon" class="text-7xl mx-auto mb-6">🎉</div>
+            <h2 id="modal-title" class="text-3xl font-bold mb-2">অসাধারণ!</h2>
+            <p id="modal-subtitle" class="text-gray-500"></p>
+            
+            <div class="my-8 bg-emerald-50 rounded-2xl p-6">
+                <div class="flex justify-center gap-8">
+                    <div class="text-center">
+                        <div id="modal-xp" class="text-4xl font-bold text-emerald-600">+120</div>
+                        <div class="text-xs text-gray-500">XP</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="modal-coins" class="text-4xl font-bold text-amber-500">+50</div>
+                        <div class="text-xs text-gray-500">কয়েন</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="closeModal()" 
+                    class="w-full py-5 bg-emerald-600 text-white font-bold text-xl rounded-3xl">পরবর্তী ধাঁধা</button>
+        </div>
+    </div>
+
+    <!-- HINT MODAL -->
+    <div id="hint-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div class="bg-white max-w-sm w-full mx-4 rounded-3xl overflow-hidden">
+            <div class="p-6 border-b">
+                <h3 class="font-bold text-xl">হিন্ট</h3>
+            </div>
+            <div id="hint-content" class="p-8 text-lg min-h-[120px]">
+            </div>
+            <div class="flex border-t">
+                <button onclick="closeHintModal()" class="flex-1 py-5 text-gray-500 font-medium">বন্ধ করুন</button>
+                <button onclick="buyNextHint()" class="flex-1 py-5 text-emerald-600 font-medium border-l">পরবর্তী হিন্ট (-২০ কয়েন)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        
+        let currentUser = {
+            name: "অতিথি",
+            avatar: "🧠",
+            xp: 1240,
+            coins: 450,
+            streak: 7,
+            solved: 87
+        }
+        
+        let currentRiddleIndex = 0
+        let currentSeason = null
+        let hintsUsed = 0
+        
+        // Sample Riddles (All in Bengali)
+        let riddles = [
+            {
+                id: 1,
+                question: "কোন জিনিস যা আছে কিন্তু দেখা যায় না?",
+                answers: ["আমি", "নিজেকে", "আত্মা", "হাওয়া"],
+                category: "লজিক",
+                difficulty: "Easy",
+                xp: 80
+            },
+            {
+                id: 2,
+                question: "রাতে দেখা যায়, দিনে দেখা যায় না। কী সেটা?",
+                answers: ["তারা", "চাঁদ"],
+                category: "প্রকৃতি",
+                difficulty: "Easy",
+                xp: 90
+            },
+            {
+                id: 3,
+                question: "যা খাওয়া যায় না কিন্তু পানি খায়?",
+                answers: ["আগুন", "আগুন"],
+                category: "প্রকৃতি",
+                difficulty: "Medium",
+                xp: 120
+            },
+            {
+                id: 4,
+                question: "বাংলাদেশের জাতীয় ফুল কী?",
+                answers: ["পদ্ম", "শাপলা"],
+                category: "বাংলা সংস্কৃতি",
+                difficulty: "Easy",
+                xp: 70
+            },
+            {
+                id: 5,
+                question: "একটা ঘর আছে যার দরজা নেই, জানালা নেই। কী সেটা?",
+                answers: ["ডিম", "ডিম"],
+                category: "লজিক",
+                difficulty: "Medium",
+                xp: 110
+            },
+            {
+                id: 6,
+                question: "কোন প্রাণী সবচেয়ে বড়?",
+                answers: ["নীল তিমি", "blue whale"],
+                category: "প্রাণী",
+                difficulty: "Easy",
+                xp: 95
+            }
+        ]
+        
+        let seasons = [
+            { id: 1, title: "প্রাণীর রহস্য", emoji: "🦁", color: "from-amber-400 to-orange-500", progress: 65 },
+            { id: 2, title: "বাংলার ঐতিহ্য", emoji: "🇧🇩", color: "from-green-400 to-emerald-600", progress: 30 },
+            { id: 3, title: "লজিক মাস্টার", emoji: "🧩", color: "from-purple-400 to-violet-600", progress: 10 },
+            { id: 4, title: "প্রকৃতির খেলা", emoji: "🌳", color: "from-teal-400 to-cyan-500", progress: 80 }
+        ]
+        
+        let achievements = [
+            { icon: "🏅", name: "প্রথম ধাঁধা", desc: "প্রথম সমাধান" },
+            { icon: "🔥", name: "স্ট্রিক মাস্টার", desc: "৭ দিনের স্ট্রিক" },
+            { icon: "🧠", name: "লজিক জিনিয়াস", desc: "১০টি লজিক ধাঁধা" }
+        ]
+        
+        let leaderboardData = [
+            { rank: 1, name: "রাহাত", score: 4520, avatar: "👑" },
+            { rank: 2, name: "আনিকা", score: 3890, avatar: "🌸" },
+            { rank: 3, name: "অর্জুন", score: 3120, avatar: "⚡" }
+        ]
+        
+        // Simple fuzzy match
+        function isCorrectAnswer(userAnswer, correctAnswers) {
+            if (!userAnswer) return false
+            const cleanUser = userAnswer.toLowerCase().trim().replace(/\s+/g, '')
+            
+            for (let ans of correctAnswers) {
+                const cleanAns = ans.toLowerCase().trim().replace(/\s+/g, '')
+                if (cleanUser === cleanAns) return true
+                
+                // Levenshtein simple check for typos
+                if (Math.abs(cleanUser.length - cleanAns.length) <= 2) {
+                    let diff = 0
+                    for (let i = 0; i < Math.min(cleanUser.length, cleanAns.length); i++) {
+                        if (cleanUser[i] !== cleanAns[i]) diff++
+                    }
+                    if (diff <= 2) return true
+                }
+            }
+            return false
+        }
+        
+        function navigateTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'))
+            document.getElementById(`page-${page}`).classList.remove('hidden')
+            
+            // Update nav
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('nav-active'))
+            const activeNav = document.getElementById(`nav-${page}`)
+            if (activeNav) activeNav.classList.add('nav-active')
+            
+            if (page === 'seasons') renderSeasons()
+            if (page === 'leaderboard') renderLeaderboard()
+            if (page === 'profile') renderProfile()
+        }
+        
+        function renderCategories() {
+            const grid = document.getElementById('categories-grid')
+            grid.innerHTML = `
+                <div onclick="startCategory('প্রাণী')" class="bg-white p-6 rounded-3xl shadow cursor-pointer hover:shadow-xl transition-all text-center">
+                    <div class="text-6xl mb-3">🦒</div>
+                    <div class="font-semibold">প্রাণী</div>
+                </div>
+                <div onclick="startCategory('প্রকৃতি')" class="bg-white p-6 rounded-3xl shadow cursor-pointer hover:shadow-xl transition-all text-center">
+                    <div class="text-6xl mb-3">🌊</div>
+                    <div class="font-semibold">প্রকৃতি</div>
+                </div>
+                <div onclick="startCategory('বাংলা সংস্কৃতি')" class="bg-white p-6 rounded-3xl shadow cursor-pointer hover:shadow-xl transition-all text-center">
+                    <div class="text-6xl mb-3">🪔</div>
+                    <div class="font-semibold">বাংলা সংস্কৃতি</div>
+                </div>
+                <div onclick="startCategory('লজিক')" class="bg-white p-6 rounded-3xl shadow cursor-pointer hover:shadow-xl transition-all text-center">
+                    <div class="text-6xl mb-3">🧩</div>
+                    <div class="font-semibold">লজিক</div>
+                </div>
+            `
+        }
+        
+        function renderSeasons() {
+            const container = document.getElementById('seasons-grid')
+            container.innerHTML = ''
+            
+            seasons.forEach(season => {
+                const div = document.createElement('div')
+                div.className = `rounded-3xl overflow-hidden cursor-pointer riddle-card bg-gradient-to-br ${season.color} text-white`
+                div.innerHTML = `
+                    <div class="h-48 flex items-center justify-center text-8xl">${season.emoji}</div>
+                    <div class="p-6">
+                        <div class="font-bold text-2xl">${season.title}</div>
+                        <div class="mt-4 h-2 bg-white/30 rounded-full overflow-hidden">
+                            <div class="h-full bg-white" style="width: ${season.progress}%"></div>
+                        </div>
+                        <div class="text-xs mt-1 opacity-75">${season.progress}% সম্পূর্ণ</div>
+                    </div>
+                `
+                div.onclick = () => startSeason(season)
+                container.appendChild(div)
+            })
+        }
+        
+        function startSeason(season) {
+            currentSeason = season
+            currentRiddleIndex = 0
+            navigateTo('play')
+            loadRiddle()
+        }
+        
+        function loadRiddle() {
+            if (currentRiddleIndex >= riddles.length) {
+                showWinModal()
+                return
+            }
+            
+            const riddle = riddles[currentRiddleIndex]
+            document.getElementById('riddle-question').textContent = riddle.question
+            document.getElementById('riddle-category').textContent = riddle.category
+            document.getElementById('riddle-difficulty').textContent = riddle.difficulty
+            document.getElementById('answer-input').value = ''
+            hintsUsed = 0
+        }
+        
+        function submitAnswer() {
+            const input = document.getElementById('answer-input').value.trim()
+            if (!input) return
+            
+            const riddle = riddles[currentRiddleIndex]
+            
+            if (isCorrectAnswer(input, riddle.answers)) {
+                // Reward
+                const xpGain = riddle.xp + (hintsUsed === 0 ? 40 : 0)
+                currentUser.xp += xpGain
+                currentUser.coins += 30
+                
+                showSuccessModal(xpGain)
+                
+                // Next riddle
+                currentRiddleIndex++
+                setTimeout(() => {
+                    loadRiddle()
+                }, 1500)
+            } else {
+                // Wrong
+                const wrongEl = document.createElement('div')
+                wrongEl.textContent = 'ভুল উত্তর! আবার চেষ্টা করুন।'
+                wrongEl.className = 'text-red-500 text-center mt-4 font-medium'
+                document.querySelector('#page-play .max-w-2xl').appendChild(wrongEl)
+                
+                setTimeout(() => wrongEl.remove(), 2000)
+            }
+            
+            saveProgress()
+        }
+        
+        function showSuccessModal(xp) {
+            document.getElementById('success-modal').classList.remove('hidden')
+            document.getElementById('modal-xp').textContent = `+${xp}`
+            document.getElementById('modal-coins').textContent = `+30`
+            createConfetti()
+        }
+        
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden')
+        }
+        
+        function skipQuestion() {
+            if (confirm('এই ধাঁধা এড়িয়ে যাবেন?')) {
+                currentRiddleIndex++
+                loadRiddle()
+            }
+        }
+        
+        function useHint() {
+            document.getElementById('hint-modal').classList.remove('hidden')
+            const riddle = riddles[currentRiddleIndex]
+            document.getElementById('hint-content').innerHTML = `
+                <div class="italic">"${riddle.question.substring(0, Math.floor(riddle.question.length * 0.6))}..."</div>
+                <div class="mt-6 text-sm text-gray-400">হিন্ট ১/৩</div>
+            `
+        }
+        
+        function closeHintModal() {
+            document.getElementById('hint-modal').classList.add('hidden')
+        }
+        
+        function buyNextHint() {
+            if (currentUser.coins >= 20) {
+                currentUser.coins -= 20
+                hintsUsed++
+                closeHintModal()
+                alert('নতুন হিন্ট আনলক হয়েছে!')
+            } else {
+                alert('পর্যাপ্ত কয়েন নেই!')
+            }
+            saveProgress()
+        }
+        
+        function createConfetti() {
+            const colors = ['#10b981', '#eab308', '#8b5cf6', '#ec4899']
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div')
+                confetti.className = 'confetti'
+                confetti.style.left = Math.random() * 100 + 'vw'
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's'
+                confetti.style.opacity = Math.random() + 0.5
+                document.body.appendChild(confetti)
+                
+                setTimeout(() => confetti.remove(), 5000)
+            }
+        }
+        
+        function renderLeaderboard(tab = 2) {
+            const container = document.getElementById('leaderboard-list')
+            container.innerHTML = ''
+            
+            leaderboardData.forEach(player => {
+                const row = document.createElement('div')
+                row.className = "flex items-center justify-between bg-white p-5 rounded-3xl shadow-sm"
+                row.innerHTML = `
+                    <div class="flex items-center gap-5">
+                        <div class="w-10 h-10 bg-gradient-to-br from-yellow-300 to-amber-400 text-3xl flex items-center justify-center rounded-2xl">${player.avatar}</div>
+                        <div>
+                            <div class="font-semibold">${player.name}</div>
+                            <div class="text-xs text-gray-400">#${player.rank}</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-mono text-xl font-bold">${player.score}</div>
+                        <div class="text-xs text-emerald-600">XP</div>
+                    </div>
+                `
+                container.appendChild(row)
+            })
+        }
+        
+        function switchLeaderboard(n) {
+            // Simple demo
+            renderLeaderboard(n)
+        }
+        
+        function renderProfile() {
+            document.getElementById('profile-avatar').innerHTML = currentUser.avatar
+            document.getElementById('profile-name').value = currentUser.name
+            document.getElementById('profile-xp').textContent = currentUser.xp
+            document.getElementById('profile-coins').textContent = currentUser.coins
+            document.getElementById('profile-streak').innerHTML = `${currentUser.streak} দিন <span class="text-orange-500">🔥</span>`
+            
+            // Achievements
+            const achContainer = document.getElementById('achievements-preview')
+            achContainer.innerHTML = ''
+            achievements.forEach(ach => {
+                const d = document.createElement('div')
+                d.className = "bg-white p-4 rounded-2xl text-center shadow"
+                d.innerHTML = `<div class="text-4xl mb-2">${ach.icon}</div><div class="text-xs font-medium">${ach.name}</div>`
+                achContainer.appendChild(d)
+            })
+        }
+        
+        function changeAvatar() {
+            const avatars = ['🧠', '🐯', '🌟', '🚀', '🦋', '🍉']
+            currentUser.avatar = avatars[Math.floor(Math.random() * avatars.length)]
+            renderProfile()
+            saveProgress()
+        }
+        
+        function toggleProfileMenu() {
+            navigateTo('profile')
+        }
+        
+        function startDailyChallenge() {
+            alert('🎉 দৈনিক চ্যালেঞ্জ শুরু হয়েছে!\n\nআজকের বিশেষ ধাঁধা আনলক হয়েছে।')
+            navigateTo('play')
+            currentRiddleIndex = 0
+            loadRiddle()
+        }
+        
+        function continueJourney() {
+            navigateTo('play')
+            loadRiddle()
+        }
+        
+        function startCategory(cat) {
+            alert(`${cat} বিভাগের ধাঁধা শুরু হচ্ছে...`)
+            navigateTo('play')
+            currentRiddleIndex = Math.floor(Math.random() * riddles.length)
+            loadRiddle()
+        }
+        
+        function addNewRiddle() {
+            const q = document.getElementById('admin-question').value
+            const a = document.getElementById('admin-answer').value.split(',')
+            
+            if (!q || a.length === 0) {
+                alert('সব তথ্য পূরণ করুন')
+                return
+            }
+            
+            riddles.push({
+                id: Date.now(),
+                question: q,
+                answers: a.map(x => x.trim()),
+                category: document.getElementById('admin-category').value,
+                difficulty: "Medium",
+                xp: 100
+            })
+            
+            alert('✅ নতুন ধাঁধা যোগ হয়েছে!')
+            document.getElementById('admin-question').value = ''
+            document.getElementById('admin-answer').value = ''
+        }
+        
+        function saveProgress() {
+            localStorage.setItem('dhadharDuniaUser', JSON.stringify(currentUser))
+            localStorage.setItem('dhadharRiddles', JSON.stringify(riddles))
+        }
+        
+        function loadProgress() {
+            const savedUser = localStorage.getItem('dhadharDuniaUser')
+            if (savedUser) currentUser = JSON.parse(savedUser)
+            
+            const savedRiddles = localStorage.getItem('dhadharRiddles')
+            if (savedRiddles) riddles = JSON.parse(savedRiddles)
+        }
+        
+        function showDailyModal() {
+            alert(`🔥 আপনার স্ট্রিক: ${currentUser.streak} দিন!\n\nআজকের লগইন বোনাস: +৫০ কয়েন`)
+            currentUser.coins += 50
+            currentUser.streak++
+            saveProgress()
+            renderProfile()
+        }
+        
+        // Initialize
+        function init() {
+            loadProgress()
+            
+            // Render initial content
+            renderCategories()
+            renderSeasons()
+            renderLeaderboard()
+            renderProfile()
+            
+            // Default to home
+            navigateTo('home')
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.getElementById('page-play').classList.contains('hidden') === false) {
+                    document.getElementById('answer-input').focus()
+                    e.preventDefault()
+                }
+            })
+            
+            // Make it PWA ready
+            console.log('%cধাঁধার দুনিয়া লোড হয়েছে! 🎉\nMobile-first Bengali riddle platform ready.', 'color:#10b981; font-size:13px')
+        }
+        
+        // Boot the app
+        window.onload = init
+    </script>
+</body>
+</html>
